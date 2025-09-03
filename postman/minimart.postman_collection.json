@@ -1,0 +1,267 @@
+{
+  "info": {
+    "name": "MiniMart API",
+    "_postman_id": "9b56fd40-cef1-461e-92c2-c68ad2c619c1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/auth/register/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "register",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"user\",\"password\":\"Pass12345\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/auth/login/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "login",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"user\",\"password\":\"Pass12345\"}"
+        }
+      }
+    },
+    {
+      "name": "Products List",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/products/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "products",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Categories (admin create)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/categories/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "categories",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Electronics\",\"slug\":\"electronics\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/products/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "products",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Phone\",\"price\":\"499.99\",\"category_id\":1}"
+        }
+      }
+    },
+    {
+      "name": "Cart Add",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/cart/items/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "cart",
+            "items",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product_id\":1,\"quantity\":1}"
+        }
+      }
+    },
+    {
+      "name": "Place Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/orders/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "orders",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Intent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/payments/stripe/intent/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "payments",
+            "stripe",
+            "intent",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":\"10.00\",\"order_id\":1}"
+        }
+      }
+    },
+    {
+      "name": "Confirm Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/payments/stripe/confirm/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "payments",
+            "stripe",
+            "confirm",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"order_id\":1,\"client_secret\":\"mock_client_secret\"}"
+        }
+      }
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
